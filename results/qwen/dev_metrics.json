@@ -1,0 +1,39 @@
+{
+  "overall": {
+    "count": 40,
+    "recall@5": 0.8591666666666666,
+    "ndcg@5": 0.7835121921230636,
+    "mrr@5": 0.7833333333333333,
+    "all_evidence@5": 0.8
+  },
+  "categories": {
+    "multi": {
+      "count": 10,
+      "recall@5": 0.7366666666666667,
+      "ndcg@5": 0.6316768670636714,
+      "mrr@5": 0.7,
+      "all_evidence@5": 0.5
+    },
+    "table": {
+      "count": 10,
+      "recall@5": 1.0,
+      "ndcg@5": 1.0,
+      "mrr@5": 1.0,
+      "all_evidence@5": 1.0
+    },
+    "text": {
+      "count": 10,
+      "recall@5": 0.9,
+      "ndcg@5": 0.8261859507142916,
+      "mrr@5": 0.8,
+      "all_evidence@5": 0.9
+    },
+    "visual": {
+      "count": 10,
+      "recall@5": 0.8,
+      "ndcg@5": 0.6761859507142916,
+      "mrr@5": 0.6333333333333333,
+      "all_evidence@5": 0.8
+    }
+  }
+}
