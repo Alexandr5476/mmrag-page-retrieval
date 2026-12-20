@@ -34,9 +34,13 @@ def lengths(tokenizer):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("name", choices=CONFIG["experiments"])
-    parser.add_argument("action", choices=["index", "dev", "test", "lengths", "check"])
+    parser.add_argument("action", choices=["index", "dev", "test", "lengths", "check", "benchmark"])
     args = parser.parse_args()
     name, action = args.name, args.action
+    if action == "benchmark" and name != "qwen":
+        parser.error("Benchmark is defined for qwen only")
+    if action == "lengths" and name != "baseline":
+        parser.error("Run lengths with baseline")
     folder = ROOT / "results" / name
     cfg = CONFIG["experiments"][name]
     pages = DATA / "pages.jsonl"
@@ -70,8 +74,16 @@ def main():
             stats = baseline.build_index(encoder, pages, index, cfg["batch"])
         else:
             stats = baseline.predict(encoder, index, questions, output)
-    else:
-        raise NotImplementedError(name)
+    elif name == "qwen":
+        import rerank
+        if action == "index":
+            parser.error("Qwen has no index. Use dev or test directly.")
+        model = rerank.Reranker(cfg)
+        docs, seconds = rerank.prepare(pages, cfg)
+        if action == "benchmark":
+            rerank.benchmark(model, docs, DATA / "dev.jsonl", folder)
+            return
+        stats = rerank.predict(model, docs, seconds, questions, output)
     save(folder / f"{action}_resources.json", stats)
     print(stats)
     if action != "index":
