@@ -1,0 +1,28 @@
+{
+  "teacher": "550f0b726aedb13a442719bd11f750f96b403494",
+  "seed": 42,
+  "models": {
+    "BAAI": [
+      "BAAI/bge-large-en-v1.5",
+      "d4aa6901d3a41ba39fb536a557fa166f842b0e09"
+    ],
+    "qfiles": [
+      "Qwen/Qwen3-Reranker-4B",
+      "22e683669bc0f0bd69640a1354a6d0aebcfeede5"
+    ]
+  },
+  "experiments": {
+    "baseline": {
+      "batch": 4
+    },
+    "chunks": {
+      "batch": 4,
+      "width": 448,
+      "overlap": 64
+    },
+    "qwen": {
+      "windows_from": "chunks",
+      "dtype": "float16"
+    }
+  }
+}

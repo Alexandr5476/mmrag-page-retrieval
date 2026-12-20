@@ -1,0 +1,6 @@
+# Install torch from the CUDA 12.8 wheel index first (see README)
+torch==2.8.0
+transformers==5.19.0
+numpy==2.5.4
+httpx==0.28.1
+python-dotenv==1.2.4
