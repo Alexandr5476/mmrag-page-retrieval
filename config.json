@@ -23,7 +23,7 @@
     "qwen": {
       "windows_from": "chunks",
       "dtype": "float16",
-      "batch": 12,
+      "batch": 8,
       "token_budget": 10240,
       "attention_budget": 7000000
     }
