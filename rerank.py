@@ -68,6 +68,10 @@ class Reranker:
             binary = logits[:, -1, self.columns].float()
             scores.append(binary.log_softmax(dim=-1)[:, 1].exp())
             i += len(ids)
+            # Release unused allocator blocks before Windows starts paging GPU memory.
+            if torch.cuda.memory_reserved() > 9600 * 2**20:
+                del inputs, logits, binary
+                torch.cuda.empty_cache()
         values = torch.cat(scores).tolist()
         if not all(map(math.isfinite, values)):
             raise ValueError("Non-finite probability")
